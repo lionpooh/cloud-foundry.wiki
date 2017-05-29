@@ -1,0 +1,1 @@
+![cf concept](https://docs.cloudfoundry.org/concepts/images/power-of-platform.png)

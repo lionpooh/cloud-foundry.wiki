@@ -15,6 +15,11 @@ Cloud Foundry는 누구든 cost를 줄이고, app을 위한 복잡한 인프라 
 2. Cloud Foundry는 **Cloud Controller**에 의해서 cloud VM에 올라가 있는 app과 다른 process들을 요구에 따라서 조절과 lifecycle을 관리한다.
 
 3. **router**는 밖에서 부터 VM에서 돌아가는 app으로 들어오는 traffic을 route하고 일반적으로, 고객의 load-balancer와 같이 사용된다.
- 
 
+### How Apps Run Anywhere
+Cloud Foundry는 두가지 타입의 VM으로 구성되어 있다. component VM은 플랫폼의 인프라로 이루어져 있으며, host VM은 host app이 서비스되기 위한 공간이다. CF와 같이 Diego system은 호스트되기 위한 app을 host VM들에게 전달해주고, 여러 상태에 적절히 유지되게 해준다. Diego는 이러한 역할을 수행하기 위해서 auction 알고리즘을 이용한다.
+
+이러한 요구사항에 따라서, 여러 host VM은 똑같은 app의 인스턴스를 실행하고 있으며(아마도 ha, 즉 고도화를 위한 것이라고 생각) 이것은 app은 이동이 쉬어야 한다. Cloud Foundry는 app source code 자체를 VM들에 배포하고 있으며, VM은 단지 그것을 compile하고 local에서 실행만 시키면 된다. 이러한 과정에는 OS stack이란 것이 포함되어서 app은 이 위에서 실행이 되며, buildpack이라는 곳에 프로그래밍 언어, 라이브러리등 app이 서비스 되기위한 모든것을 포함하고 있다. 
+
+VM으로 app이 전달되기 전에 Cloud Controller는 stages 단계를 거치게 되는데 여기서 stack, bulidpack, source cod를 조합하여 droplet이라는 VM이 압축을 풀고, 컴파일하고, 실행할수 있게 한다. 간단하게 standalone app 같은 경우에는 dynamic pointer 없이 droplet에 미리 컴파일된 것을 포함할수 있다. (source code, language, libraies같은 것들 대신에)
 

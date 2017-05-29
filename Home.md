@@ -16,4 +16,4 @@
 * 나머지 것들은 언젠가 정리하게 될 것이다. ~~하지 않을 것이다~~
 * 자료 원본 링크 - http://docs.cloudfoundry.org/ ~~여기 어딘가에서 퍼온 것들~~
 * 사용을 해본적도 없고 구축도 해본적이 없다. 따라서 그냥 문서내용을 기준으로 번역만 한 것이다.
-	* PCF(Pivotal Cloud Foundry) 라는 것이 있는 데 회원가입을 하고 제한적이지만 CF기반의 PaaS를 써볼 수 있다. - [링크](https://pivotal.io/platform)
+* PCF(Pivotal Cloud Foundry) 라는 것이 있는 데 회원가입을 하고 제한적이지만 CF기반의 PaaS를 써볼 수 있다. - [링크](https://pivotal.io/platform)

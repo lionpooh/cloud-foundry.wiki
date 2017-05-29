@@ -10,11 +10,11 @@ Cloud Foundry는 누구든 cost를 줄이고, app을 위한 복잡한 인프라 
 
 ### How the Cloud Balances Its Load
 클라우드 밸런스는 최적화와 failure에 point에 대한 회복력을 가지기 위해 여러 머신들 위에서 이루어지며 3가지로 구성되어 있다.
-1. BOSH는 VM을 생성하고, 배포하는 역할을 하며, 인프라 구조의 최상위, Cloud Foundry의 배포와 실행을 위해서 Cloud의 최상위에 있게된다. 이것을 설정하고 배포하기 위해서는, BOSH manifest를 따라서 하면된다.
+1. **BOSH**는 VM을 생성하고, 배포하는 역할을 하며, 인프라 구조의 최상위, Cloud Foundry의 배포와 실행을 위해서 Cloud의 최상위에 있게된다. 이것을 설정하고 배포하기 위해서는, BOSH manifest를 따라서 하면된다.
 
-2. Cloud Foundry는 Cloud Controller에 의해서 cloud VM에 올라가 있는 app과 다른 process들을 요구에 따라서 조절과 lifecycle을 관리한다.
+2. Cloud Foundry는 **Cloud Controller**에 의해서 cloud VM에 올라가 있는 app과 다른 process들을 요구에 따라서 조절과 lifecycle을 관리한다.
 
-3. router는 밖에서 부터 VM에서 돌아가는 app으로 들어오는 traffic을 route하고 일반적으로, 고객의 load-balancer와 같이 사용된다.
+3. **router**는 밖에서 부터 VM에서 돌아가는 app으로 들어오는 traffic을 route하고 일반적으로, 고객의 load-balancer와 같이 사용된다.
  
 
 

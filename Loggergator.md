@@ -1,4 +1,4 @@
-Loggregator는 CF의 user app들과 System Component들의 log와 metric을 모으고 전달하기 위한 시스템이다.
+**Loggregator**는 CF의 user app들과 System Component들의 log와 metric을 모으고 전달하기 위한 시스템이다.
 
 * App 개발자는 application의 log나 가장 최근 log를 Cloud Foundry의 CLI(cf Command LIne Interface) 혹은, third-party log 저장소와 분석 서비스를 통해서
 볼 수 있다.

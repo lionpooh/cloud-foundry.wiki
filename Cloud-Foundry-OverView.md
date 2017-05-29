@@ -1,1 +1,1 @@
-![cf concept](https://docs.cloudfoundry.org/concepts/images/power-of-platform.png)
+<img src="https://docs.cloudfoundry.org/concepts/images/power-of-platform.png" />

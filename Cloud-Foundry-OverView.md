@@ -33,7 +33,7 @@ Cloud Foundry는 github를 통해서 source code, buildpacks, documentation, 그
 Cloud Foundry component들은 서로 메시지를 전달하기 위해서 내부적으로 http, https 프로토콜 혹은, NATS를 통해서 message를 직접적으로 주고 받을수가 있다. 
 
 ### How to Monitor and Analyze a CF Deployment
-cloud가 동작함에 따라, cloud controller VM, router VM 그리고 app이 돌아가고 있는 다른 VM은 계속해서 log와 metric 정보를 계속해서 생성하고 있으며, Loggregator system은 이 구조화해서 모으고, 사용할수있는 형태로 Firehose에게 넘겨 준다. 모든 출력(앞에서 이야기한 log, metric등)은 Firehose를 통해서 사용하거나, 받아서 다른 방법으로 사용도 가능하다. (e.g nozzle을 이용해서 내부의 모니터링 시스템이나, 분석같은 것들) - [정확히는 Firehose를 통해서 nozzle 같은놈이 받아서 쓰는 것으로 보는데...]
+cloud가 동작함에 따라, cloud controller VM, router VM 그리고 app이 돌아가고 있는 다른 VM은 계속해서 log와 metric 정보를 계속해서 생성하고 있으며, Loggregator system은 이 구조화해서 모으고, 사용할수있는 형태로 Firehose에게 넘겨 준다. 모든 출력(앞에서 이야기한 log, metric등)은 Firehose를 통해서 사용하거나, 받아서 다른 방법으로 사용도 가능하다. (e.g nozzle을 이용해서 내부의 모니터링 시스템이나, 분석같은 것들) - [정확히는 Firehose를 통해서 nozzle 같은놈이 받아서 쓰는 것으로 보이는데...]
 
 ### Using Services with CF
 일반적인 app은 DB혹은 third-party API같은 어떠한 서비스에 의존하게 되는데 이러한 서비스와 같이 묶여서 돌아가려면 개발자는 Cloud Controller에게 서비스 리스트를 제안하는 Service Broker를 작성하여서 서비스를 제공되어서 app이 그것을 사용할수 있게 해야한다. 

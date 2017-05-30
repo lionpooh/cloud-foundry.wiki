@@ -23,3 +23,17 @@ Cloud Foundry는 두가지 타입의 VM으로 구성되어 있다. component VM�
 
 VM으로 app이 전달되기 전에 Cloud Controller는 stages 단계를 거치게 되는데 여기서 stack, bulidpack, source cod를 조합하여 droplet이라는 VM이 압축을 풀고, 컴파일하고, 실행할수 있게 한다. 간단하게 standalone app 같은 경우에는 dynamic pointer 없이 droplet에 미리 컴파일된 것을 포함할수 있다. (source code, language, libraies같은 것들 대신에)
 
+### How CF Organizes Users and Workspaces
+클라우드 자원 접근 사용자들을 그룹화하기 위해서는, cloud Operator가 Orgs와 Spaces를 정의해주어서 Admin, 개발자 혹은 auditor 같은 사용자에게 적절한 설치와 권한을 배분해주어야 한다. User Authentication and Authorization(UAA) 서버는 이러한 접근 권한을 OAuth2 서비스에 따라서 사용자의 정보를 내부적으로 저장할수 있고, 외부적으로는 LDAP나 SAML을 통해서 연결이 되고 있다.
+
+### Where CF Stores Resources
+Cloud Foundry는 github를 통해서 source code, buildpacks, documentation, 그리고 다른 resource들을 version-control하고 있고, 플랫폼위에 올라가게 될 개발자들의 app, custom 설정, 그리고 다른 resource들 역시 github를 통해서 관리가 된다. 하지만 droplet같은 큰 사이즈의 바이너리 파일을 저장하기 위해서 cf는 내외부적으로 blobstore을 사용하여 유지하고 있으며, 공유를 위한 정보들을 임시적으로 저장하기 위해서 내부적으로 MySQL, Consul, etcd를 이용하고 있다.
+
+### How CF Components Communicate
+Cloud Foundry component들은 서로 메시지를 전달하기 위해서 내부적으로 http, https 프로토콜 혹은, NATS를 통해서 message를 직접적으로 주고 받을수가 있다. 
+
+### How to Monitor and Analyze a CF Deployment
+cloud가 동작함에 따라, cloud controller VM, router VM 그리고 app이 돌아가고 있는 다른 VM은 계속해서 log와 metric 정보를 계속해서 생성하고 있으며, Loggregator system은 이 구조화해서 모으고, 사용할수있는 형태로 Firehose에게 넘겨 준다. 모든 출력(앞에서 이야기한 log, metric등)은 Firehose를 통해서 사용하거나, 받아서 다른 방법으로 사용도 가능하다. (e.g nozzle을 이용해서 내부의 모니터링 시스템이나, 분석같은 것들) - [정확히는 Firehose를 통해서 nozzle 같은놈이 받아서 쓰는 것으로 보는데...]
+
+### Using Services with CF
+일반적인 app은 DB혹은 third-party API같은 어떠한 서비스에 의존하게 되는데 이러한 서비스와 같이 묶여서 돌아가려면 개발자는 Cloud Controller에게 서비스 리스트를 제안하는 Service Broker를 작성하여서 서비스를 제공되어서 app이 그것을 사용할수 있게 해야한다. 
